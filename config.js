@@ -1,5 +1,5 @@
 /* Configuração central da oferta Dia Claro — Planner Digital 2027 (PT-PT).
-   Substituir PLACEHOLDER_MAIN pelo código real do produto Hotmart assim que criado. */
+   checkoutUrl: link real do produto Hotmart (D109226127V). */
 window.SITE_CONFIG = {
   siteDomain: "planner.claroeditorial.com",
   siteName: "Dia Claro — Planner Digital 2027",
