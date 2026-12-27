@@ -3,7 +3,7 @@
 window.SITE_CONFIG = {
   siteDomain: "planner.claroeditorial.com",
   siteName: "Dia Claro — Planner Digital 2027",
-  checkoutUrl: "https://pay.hotmart.com/PLACEHOLDER_MAIN?checkoutMode=10",
+  checkoutUrl: "https://pay.hotmart.com/D109226127V?checkoutMode=10",
   pixelId: "1504985188509464",
   priceEur: 12.90,
   supportEmail: "contacto@claroeditorial.com"
