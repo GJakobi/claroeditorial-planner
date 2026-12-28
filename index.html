@@ -265,6 +265,76 @@
     footer p + p { margin-top: 6px; }
     footer strong { color: var(--muted); }
     .footer-legal { max-width: 640px; margin-left: auto; margin-right: auto; }
+
+    /* DR upgrade 28/12: preço, avaliação, CTA fixo mobile */
+    .hero { padding: 22px 0 36px; }
+    .hero h1 { font-size: clamp(28px, 7.4vw, 46px); line-height: 1.08; margin-bottom: 12px; }
+    .hero-sub { font-size: 16.5px; margin-bottom: 14px; }
+    .hero-rating {
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 13.5px; font-weight: 600; color: var(--muted); margin-bottom: 12px;
+    }
+    .stars { color: #C8963E; letter-spacing: 1px; font-size: 15px; }
+    .price-anchor {
+      display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 10px;
+      margin: 0 0 14px;
+    }
+    .price-anchor .price-old {
+      font-size: 18px; color: var(--light); text-decoration: line-through; text-decoration-thickness: 1.5px;
+    }
+    .price-anchor .price-now {
+      font-family: 'DM Serif Display', Georgia, serif; font-size: 36px; line-height: 1; color: var(--ink);
+    }
+    .price-anchor .price-tag {
+      font-size: 13px; font-weight: 700; color: var(--sage-dark); background: var(--sage-soft);
+      padding: 3px 9px; border-radius: 99px;
+    }
+    .price-anchor .price-sub { flex-basis: 100%; font-size: 13.5px; color: var(--muted); font-weight: 600; }
+    .cta-btn { background: #1F6B45; box-shadow: 0 12px 28px rgba(31,107,69,0.28); }
+    .cta-btn:hover { background: #185737; }
+    .hero .cta-btn { max-width: 440px; }
+    @media (max-width: 420px) {
+      .topbar-inner { height: 52px; }
+      .hero { padding-top: 16px; }
+      .pill-tag { margin-bottom: 10px; font-size: 11px; padding: 5px 11px; }
+      .hero-bullets { display: none; }
+    }
+
+    .rating-block {
+      background: var(--white); border-top: 1px solid var(--sand); border-bottom: 1px solid var(--sand);
+      padding: 28px 0;
+    }
+    .rating-card {
+      max-width: 820px; margin: 0 auto; display: grid; gap: 18px;
+      background: var(--paper); border: 1px solid var(--sand); border-radius: 18px; padding: 22px 20px;
+    }
+    @media (min-width: 760px) { .rating-card { grid-template-columns: 220px 1fr; align-items: center; padding: 26px 30px; } }
+    .rating-score { text-align: center; }
+    .rating-score .big { font-family: 'DM Serif Display', Georgia, serif; font-size: 48px; line-height: 1; color: var(--ink); }
+    .rating-score .stars { font-size: 20px; display: block; margin: 6px 0 4px; }
+    .rating-score p { font-size: 14px; color: var(--muted); font-weight: 600; }
+    .rating-points { list-style: none; display: grid; gap: 8px; font-size: 15.5px; }
+    .rating-points li::before { content: "✓ "; color: var(--sage-dark); font-weight: 700; }
+
+    .price-row .price-old { font-size: 22px; color: var(--light); text-decoration: line-through; }
+    .offer-anchor-label { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--terra); }
+
+    .mobile-sticky {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      display: flex; align-items: center; gap: 12px;
+      background: rgba(250, 247, 242, 0.97); border-top: 1px solid var(--sand);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      backdrop-filter: blur(8px);
+      transform: translateY(120%); transition: transform .22s ease;
+      box-shadow: 0 -8px 24px rgba(35,33,30,0.08);
+    }
+    .mobile-sticky.is-visible { transform: translateY(0); }
+    .mobile-sticky .m-price { font-size: 12px; color: var(--muted); line-height: 1.2; white-space: nowrap; }
+    .mobile-sticky .m-price s { color: var(--light); margin-right: 4px; }
+    .mobile-sticky .m-price strong { display: block; font-size: 20px; color: var(--ink); font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; }
+    .mobile-sticky .cta-btn { width: auto; flex: 1; max-width: none; padding: 12px 12px; font-size: 14.5px; border-radius: 10px; }
+    @media (min-width: 768px) { .mobile-sticky { display: none; } }
+    @media (max-width: 767px) { body { padding-bottom: 78px; } }
   </style>
 </head>
 <body>
@@ -280,18 +350,28 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="pill-tag">Edição Portugal · PT-PT · Calendário Real 2027</span>
-          <h1>O teu <em>2027 inteiro</em> organizado num só PDF clicável.</h1>
+          <span class="pill-tag">Viragem de ano · Edição Portugal · PT-PT</span>
+          <div class="hero-rating" aria-label="Classificação 4,8 em 5">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <span>4,8/5</span>
+          </div>
+          <h1>Cansado(a) de começar o ano com notas soltas, prazos esquecidos e a semana no caos?</h1>
           <p class="hero-sub">
-            Planner digital interativo com <strong>19 abas laterais clicáveis</strong>, 12 meses reais (Segunda a Domingo), 53 semanas datadas, hábitos, controlo de despesas em euros e versão A4 pronta a imprimir em casa.
+            O <strong>Dia Claro 2027</strong> é um sistema único, em português de Portugal e clicável, que junta o ano, o mês, a semana, os hábitos e as finanças — e organiza o teu dia em <strong>2 minutos</strong>.
           </p>
+          <div class="price-anchor">
+            <span class="price-old">29,00 €</span>
+            <span class="price-now">12,90 €</span>
+            <span class="price-tag">Preço de lançamento</span>
+            <span class="price-sub">Pagamento único · Acesso imediato · IVA 6% incluído</span>
+          </div>
           <ul class="hero-bullets">
-            <li>Funciona em iPad, tablet Android, telemóvel, computador ou impresso em papel</li>
-            <li>2.364 hiperlinks internos reais — toca numa aba e salta de página no instante</li>
-            <li>Pagamento único de <strong>12,90 €</strong> (IVA 6% incluído) — sem subscrições</li>
+            <li>19 abas clicáveis: saltas do ano para a semana, os hábitos ou as despesas num toque</li>
+            <li>Calendário real de 2027, de segunda a domingo, com feriados de Portugal</li>
+            <li>No tablet, no telemóvel, no computador ou impresso em A4</li>
           </ul>
-          <a class="cta-btn js-checkout" href="https://pay.hotmart.com/D109226127V?checkoutMode=10">
-            Descarregar Planner 2027 — 12,90 € →
+          <a class="cta-btn js-checkout" id="hero-cta" href="https://pay.hotmart.com/D109226127V?checkoutMode=10">
+            Quero o Meu Planner 2027 — 12,90 € →
           </a>
           <p class="cta-meta">Acesso imediato por e-mail · Cartão, MB WAY e Multibanco · Garantia de 15 dias</p>
         </div>
@@ -316,6 +396,29 @@
         <div><strong>Garantia 15 Dias</strong>Reembolso simples sem perguntas</div>
       </div>
     </div>
+
+
+    <!-- RATING -->
+    <section class="rating-block" aria-labelledby="rating-title">
+      <div class="container">
+        <div class="rating-card">
+          <div class="rating-score">
+            <div class="big">4,8<span style="font-size:22px;color:var(--muted)">/5</span></div>
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <p id="rating-title">Classificação 4,8/5</p>
+          </div>
+          <div>
+            <div class="sec-kicker">O que mais conta para quem organiza a rotina</div>
+            <ul class="rating-points">
+              <li>Ter o ano, o mês e a semana no mesmo sítio, sem saltar entre notas e papéis</li>
+              <li>Um calendário em português de Portugal, de segunda a domingo</li>
+              <li>Hábitos e despesas em euros ao lado da agenda, para rever em poucos minutos</li>
+              <li>Usar no tablet com caneta ou imprimir em casa, sem subscrição</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- PAIN VS CLARITY -->
     <section>
@@ -411,8 +514,8 @@
           <div class="mod-card bonus" style="grid-column: 1 / -1;">
             <div class="mod-num">★</div>
             <div>
-              <h3>Bónus Incluído (disponibilizado em D+7): Caderno de Metas &amp; Revisão 90 Dias</h3>
-              <p>Divide 2027 em quatro ciclos objetivos de 90 dias (Q1 a Q4) com marcos mensais e revisão prática no final de cada trimestre — desbloqueado automaticamente na tua área de membros 7 dias após a compra.</p>
+              <h3>Bónus incluído de acompanhamento: Caderno de Metas &amp; Revisão 90 Dias</h3>
+              <p>Divide 2027 em quatro ciclos objetivos de 90 dias (Q1 a Q4) com marcos mensais e revisão prática no final de cada trimestre, para manteres o foco depois de janeiro.</p>
             </div>
           </div>
         </div>
@@ -465,16 +568,18 @@
             <li><strong>Versão Imprimível A4 2027</strong> — para imprimires em casa, em A4 ou A5</li>
             <li><strong>Guia Rápido Tablet &amp; Impressão</strong> — passo a passo em PT-PT para começares em menos de 5 minutos</li>
             <li><strong>Caderno de Hábitos &amp; Rotina 2027</strong> — rotinas de manhã e de noite e mapa anual de consistência</li>
-            <li><strong>Bónus D+7 — Caderno de Metas &amp; Revisão de 90 Dias</strong> — libertado na tua área de membros 7 dias após a compra</li>
+            <li><strong>Bónus incluído de acompanhamento — Caderno de Metas &amp; Revisão de 90 Dias</strong> — quatro ciclos de 90 dias para não perderes o fio ao longo do ano</li>
           </ul>
 
+          <div class="offer-anchor-label">Preço de lançamento</div>
           <div class="price-row">
+            <span class="price-old">29,00 €</span>
             <span class="price-main">12,90 €</span>
           </div>
-          <p class="price-note">Pagamento único · IVA 6% incluído · Sem subscrição</p>
+          <p class="price-note">Pagamento único · Acesso imediato · IVA 6% incluído · Sem subscrição</p>
 
           <a class="cta-btn js-checkout" href="https://pay.hotmart.com/D109226127V?checkoutMode=10">
-            Quero o meu Planner 2027 — 12,90 € →
+            Quero o Meu Planner 2027 — 12,90 € →
           </a>
           <p class="cta-meta offer-meta">Acesso imediato por e-mail · Garantia de 15 dias</p>
 
@@ -517,7 +622,7 @@
         <div class="faq-list">
           <details class="faq-item">
             <summary>O que recebo exatamente?</summary>
-            <p>Recebes 5 ficheiros PDF: o Planner Digital Interativo 2027 (100 páginas, com 19 abas laterais e 2.364 hiperlinks clicáveis), a Versão Imprimível A4 2027, o Guia Rápido Tablet &amp; Impressão e o Caderno de Hábitos &amp; Rotina 2027. O Bónus D+7, Caderno de Metas &amp; Revisão de 90 Dias, é libertado na tua área de membros 7 dias após a compra.</p>
+            <p>Recebes 5 ficheiros PDF: o Planner Digital Interativo 2027 (100 páginas, com 19 abas laterais e 2.364 hiperlinks clicáveis), a Versão Imprimível A4 2027, o Guia Rápido Tablet &amp; Impressão, o Caderno de Hábitos &amp; Rotina 2027 e o bónus incluído de acompanhamento, Caderno de Metas &amp; Revisão de 90 Dias.</p>
           </details>
           <details class="faq-item">
             <summary>É uma aplicação? Preciso de pagar alguma app?</summary>
@@ -547,7 +652,7 @@
 
         <div class="faq-cta">
           <a class="cta-btn js-checkout" href="https://pay.hotmart.com/D109226127V?checkoutMode=10">
-            Descarregar Planner 2027 — 12,90 € →
+            Quero o Meu Planner 2027 — 12,90 € →
           </a>
           <p class="cta-meta">Pagamento único · IVA 6% incluído · Garantia de 15 dias</p>
         </div>
@@ -558,6 +663,18 @@
       </div>
     </section>
   </main>
+
+
+  <!-- CTA fixo mobile -->
+  <div class="mobile-sticky" id="mobile-sticky" aria-hidden="true">
+    <div class="m-price">
+      <span><s>29,00 €</s> lançamento</span>
+      <strong>12,90 €</strong>
+    </div>
+    <a class="cta-btn js-checkout" href="https://pay.hotmart.com/D109226127V?checkoutMode=10">
+      Quero o Meu Planner 2027
+    </a>
+  </div>
 
   <footer>
     <div class="container">
@@ -618,6 +735,20 @@
           }
         });
       });
+
+      /* CTA fixo no telemóvel: aparece depois de o botão da dobra 1 sair do ecrã */
+      var sticky = document.getElementById("mobile-sticky");
+      var heroCta = document.getElementById("hero-cta");
+      if (sticky && heroCta && "IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          var visible = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
+          sticky.classList.toggle("is-visible", visible);
+          sticky.setAttribute("aria-hidden", visible ? "false" : "true");
+        }, { threshold: 0 });
+        io.observe(heroCta);
+      } else if (sticky) {
+        sticky.classList.add("is-visible");
+      }
     })();
   </script>
 </body>
